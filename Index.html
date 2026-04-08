@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Timer Demo</title>
+
+<style>
+body {
+  background: black;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+
+h1 { color: #00ffcc; }
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+}
+
+.red { background: red; }
+.green { background: green; }
+
+#box {
+  margin-top: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>😈 Live Colour Trading Demo</h1>
+
+<div id="box">
+  <h2 id="timer">--</h2>
+  <h3 id="round">Round: --</h3>
+
+  <button class="red" onclick="selectColor('red')">RED</button>
+  <button class="green" onclick="selectColor('green')">GREEN</button>
+
+  <h2 id="result">Wait for result...</h2>
+</div>
+
+<script>
+let userChoice = "";
+
+function selectColor(color){
+  userChoice = color;
+}
+
+// LIVE TIMER SYNC (system clock se)
+setInterval(() => {
+  let now = new Date();
+  let seconds = now.getSeconds();
+
+  let remaining = 30 - (seconds % 30);
+  document.getElementById("timer").innerText = remaining + "s";
+
+  let round = Math.floor(now.getTime() / 30000);
+  document.getElementById("round").innerText = "Round: " + round;
+
+  // Result jab 1 sec bacha ho
+  if(remaining === 1){
+    let result = Math.random() < 0.5 ? "red" : "green";
+
+    if(userChoice === ""){
+      document.getElementById("result").innerText = "No Bet ❗";
+    }
+    else if(userChoice === result){
+      document.getElementById("result").innerText = "WIN 🎉 " + result.toUpperCase();
+    }
+    else {
+      document.getElementById("result").innerText = "LOSS ❌ " + result.toUpperCase();
+    }
+
+    userChoice = "";
+  }
+
+}, 1000);
+</script>
+
+</body>
+</html>
